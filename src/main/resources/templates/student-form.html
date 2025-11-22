@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm Sinh Viên Mới</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .error { color: #e11d48; font-size: 0.875rem; margin-top: 0.25rem; }
+        input:focus, select:focus { outline: none; ring: 2px; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<div class="container mx-auto px-4 py-8 max-w-3xl">
+    <!-- Card chính -->
+    <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-6">
+            <h1 class="text-3xl font-bold flex items-center gap-3">
+                <i data-feather="user-plus" class="w-10 h-10"></i>
+                Thêm Sinh Viên Mới
+            </h1>
+        </div>
+
+        <!-- Form -->
+        <div class="p-8">
+            <form th:action="@{/students/save}" th:object="${student}" method="post" class="space-y-6">
+
+                <!-- Họ và tên -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Họ và tên <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" th:field="*{name}"
+                           class="w-full px-5 py-4 border border-gray-300 rounded-xl focus:ring-4 focus:ring-indigo-200 focus:border-indigo-500 transition text-lg"
+                           placeholder="Nguyễn Văn An"/>
+                    <div th:if="${#fields.hasErrors('name')}" class="error">
+                        <span th:errors="*{name}">Lỗi tên</span>
+                    </div>
+                </div>
+
+                <!-- Mã sinh viên -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Mã sinh viên <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" th:field="*{code}"
+                           class="w-full px-5 py-4 border border-gray-300 rounded-xl focus:ring-4 focus:ring-indigo-200 focus:border-indigo-500 transition text-lg uppercase"
+                           placeholder="SV001"/>
+                    <div th:if="${#fields.hasErrors('code')}" class="error">
+                        <span th:errors="*{code}">Mã sinh viên đã tồn tại hoặc không hợp lệ</span>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Email (không bắt buộc)
+                    </label>
+                    <input type="email" th:field="*{email}"
+                           class="w-full px-5 py-4 border border-gray-300 rounded-xl focus:ring-4 focus:ring-indigo-200 focus:border-indigo-500 transition text-lg"
+                           placeholder="example@gmail.com"/>
+                    <div th:if="${#fields.hasErrors('email')}" class="error">
+                        <span th:errors="*{email}">Email không hợp lệ</span>
+                    </div>
+                </div>
+
+                <!-- Lớp học -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Chọn lớp học <span class="text-red-500">*</span>
+                    </label>
+                    <select th:field="*{clazz.id}"
+                            class="w-full px-5 py-4 border border-gray-300 rounded-xl focus:ring-4 focus:ring-indigo-200 focus:border-indigo-500 transition text-lg bg-white">
+                        <option value="">-- Chọn lớp học --</option>
+                        <option th:each="clazz : ${classes}"
+                                th:value="${clazz.id}"
+                                th:text="${clazz.name}"></option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('clazz')}" class="error">
+                        <span>Vui lòng chọn lớp học</span>
+                    </div>
+                </div>
+
+                <!-- Nút hành động -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="submit"
+                            class="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg text-xl transition transform hover:scale-105 flex items-center justify-center gap-3">
+                        <i data-feather="save" class="w-6 h-6"></i>
+                        Lưu Sinh Viên
+                    </button>
+
+                    <a href="/students"
+                       class="flex-1 text-center bg-gray-500 hover:bg-gray-600 text-white font-bold py-4 px-8 rounded-xl shadow-lg text-xl transition transform hover:scale-105 flex items-center justify-center gap-3">
+                        <i data-feather="arrow-left" class="w-6 h-6"></i>
+                        Quay lại danh sách
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Thông báo thành công (tùy chọn, nếu bạn muốn thêm flash message sau) -->
+    <div th:if="${param.success}" class="mt-6 text-center">
+        <div class="inline-block bg-green-100 text-green-800 px-8 py-4 rounded-full font-bold text-lg">
+            Thêm sinh viên thành công!
+        </div>
+    </div>
+</div>
+
+<script>
+    // Khởi động Feather Icons
+    feather.replace();
+</script>
+</body>
+</html>
